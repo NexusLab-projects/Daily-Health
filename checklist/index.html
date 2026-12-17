@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090f">
+  <meta name="description" content="Daily Health: acompanhamento pessoal de hábitos, alimentação e hidratação.">
+  <title>Daily Health 2.0</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <div class="app-shell">
+
+    <header class="topbar glass">
+      <a class="brand" href="#" data-page="dashboard">
+        <span class="brand-mark">+</span>
+        <span>
+          <strong>DAILY<span>HEALTH</span></strong>
+          <small>PERSONAL DASHBOARD</small>
+        </span>
+      </a>
+
+      <div class="top-actions">
+        <span class="live-indicator">● LOCAL</span>
+        <button class="icon-button" id="quickSettings" aria-label="Configurações">⚙</button>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+        <div class="welcome">
+          <div>
+            <span class="eyebrow">SEU ESPAÇO PESSOAL</span>
+            <h1>Olá! Vamos cuidar<br>do seu dia.</h1>
+            <p id="todayLabel">Carregando data...</p>
+          </div>
+          <div class="avatar">DH</div>
+        </div>
+
+        <div class="glass hero-card">
+          <div class="hero-top">
+            <div>
+              <span class="muted-label">PROGRESSO DIÁRIO</span>
+              <h2 id="dashboardPercent">0%</h2>
+              <p id="dashboardMessage">Cada pequeno hábito conta.</p>
+            </div>
+            <div class="progress-ring" id="progressRing">
+              <div class="ring-inner">
+                <span id="ringPercent">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="dashboardBar"></div>
+          </div>
+
+          <div class="progress-meta">
+            <span id="dashboardCount">0 de 7 hábitos</span>
+            <span>HOJE</span>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <div>
+            <span class="eyebrow">VISÃO GERAL</span>
+            <h2>Seu resumo</h2>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="glass mini-stat">
+            <span class="stat-icon">✓</span>
+            <strong id="statHabits">0/7</strong>
+            <small>Hábitos concluídos</small>
+          </article>
+
+          <article class="glass mini-stat">
+            <span class="stat-icon">🍽</span>
+            <strong id="statMeals">0/5</strong>
+            <small>Refeições registradas</small>
+          </article>
+
+          <article class="glass mini-stat">
+            <span class="stat-icon">💧</span>
+            <strong id="statWater">0 ml</strong>
+            <small>Água registrada</small>
+          </article>
+
+          <article class="glass mini-stat">
+            <span class="stat-icon">📅</span>
+            <strong id="statDays">0</strong>
+            <small>Dias acompanhados</small>
+          </article>
+        </div>
+
+        <div class="section-title">
+          <div>
+            <span class="eyebrow">CHECKLIST</span>
+            <h2>Hábitos de hoje</h2>
+          </div>
+          <button class="text-button" data-page="settings">Editar hábitos</button>
+        </div>
+
+        <div class="glass content-card">
+          <div id="dashboardHabits" class="habit-list"></div>
+        </div>
+
+        <div class="glass quote-card">
+          <span>✦</span>
+          <div>
+            <strong>Consistência acima da perfeição.</strong>
+            <p>Cuide de você respeitando seu próprio ritmo.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ALIMENTAÇÃO -->
+      <section class="page" id="page-food">
+        <div class="page-heading">
+          <span class="eyebrow">NUTRIÇÃO</span>
+          <h1>Alimentação</h1>
+          <p>Registre suas refeições ao longo do dia.</p>
+        </div>
+
+        <div class="glass content-card">
+          <div class="card-heading">
+            <h2>Minha rotina alimentar</h2>
+            <span class="today-tag">HOJE</span>
+          </div>
+
+          <div id="mealList" class="meal-list"></div>
+        </div>
+
+        <div class="glass content-card">
+          <h2 class="card-heading">Adicionar alimento</h2>
+          <form id="foodForm" class="form-stack">
+            <label for="foodName">O que você comeu?</label>
+            <input id="foodName" type="text" maxlength="100" placeholder="Ex.: arroz, feijão e frango" required>
+
+            <label for="foodMeal">Em qual refeição?</label>
+            <select id="foodMeal">
+              <option>Café da manhã</option>
+              <option>Lanche da manhã</option>
+              <option>Almoço</option>
+              <option>Lanche da tarde</option>
+              <option>Jantar</option>
+              <option>Outro</option>
+            </select>
+
+            <button class="primary-button" type="submit">+ Registrar alimento</button>
+          </form>
+
+          <div id="foodEntries" class="entry-list"></div>
+        </div>
+      </section>
+
+      <!-- HIDRATAÇÃO -->
+      <section class="page" id="page-water">
+        <div class="page-heading">
+          <span class="eyebrow">HIDRATAÇÃO</span>
+          <h1>Água</h1>
+          <p>Registre seu consumo ao longo do dia.</p>
+        </div>
+
+        <div class="glass water-card">
+          <span class="muted-label">TOTAL REGISTRADO HOJE</span>
+          <h2 id="waterTotal">0 <small>ml</small></h2>
+          <div class="water-visual">
+            <div class="water-wave" id="waterWave"></div>
+            <span>💧</span>
+          </div>
+          <p class="muted-note">Este painel registra seu consumo. Não representa uma meta médica de hidratação.</p>
+        </div>
+
+        <div class="glass content-card">
+          <h2>Adicionar água</h2>
+          <div class="water-buttons">
+            <button data-water="100">+100 ml</button>
+            <button data-water="200">+200 ml</button>
+            <button data-water="300">+300 ml</button>
+            <button data-water="500">+500 ml</button>
+          </div>
+
+          <form id="customWaterForm" class="form-stack">
+            <label for="customWater">Quantidade personalizada (ml)</label>
+            <input type="number" id="customWater" min="1" max="5000" placeholder="Ex.: 250">
+            <button type="submit" class="primary-button">Registrar quantidade</button>
+          </form>
+        </div>
+
+        <div class="glass content-card">
+          <div class="card-heading">
+            <h2>Registros de hoje</h2>
+            <button class="text-button" id="clearWater">Limpar</button>
+          </div>
+          <div id="waterEntries" class="entry-list"></div>
+        </div>
+      </section>
+
+      <!-- CALENDÁRIO -->
+      <section class="page" id="page-calendar">
+        <div class="page-heading">
+          <span class="eyebrow">HISTÓRICO</span>
+          <h1>Calendário</h1>
+          <p>Consulte seus registros anteriores.</p>
+        </div>
+
+        <div class="glass content-card">
+          <div class="calendar-header">
+            <button class="icon-button" id="prevMonth" aria-label="Mês anterior">‹</button>
+            <h2 id="calendarTitle"></h2>
+            <button class="icon-button" id="nextMonth" aria-label="Próximo mês">›</button>
+          </div>
+
+          <div class="calendar-grid" id="calendarGrid"></div>
+
+          <div class="calendar-legend">
+            <span><i class="legend-dot recorded"></i> Com registros</span>
+            <span><i class="legend-dot selected"></i> Selecionado</span>
+          </div>
+        </div>
+
+        <div class="glass content-card">
+          <span class="eyebrow">DIA SELECIONADO</span>
+          <h2 id="selectedDateTitle">Escolha uma data</h2>
+          <div id="selectedDayDetails" class="day-details">
+            <p class="muted-note">Toque em um dia no calendário.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ESTATÍSTICAS -->
+      <section class="page" id="page-stats">
+        <div class="page-heading">
+          <span class="eyebrow">DESEMPENHO</span>
+          <h1>Estatísticas</h1>
+          <p>Veja o histórico dos seus hábitos.</p>
+        </div>
+
+        <div class="glass content-card">
+          <h2>Últimos 7 dias</h2>
+          <p class="muted-note">Percentual de hábitos registrados por dia.</p>
+          <div id="weeklyChart" class="chart"></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="glass mini-stat">
+            <strong id="averageStat">0%</strong>
+            <small>Média de hábitos</small>
+          </article>
+          <article class="glass mini-stat">
+            <strong id="totalDaysStat">0</strong>
+            <small>Dias com registros</small>
+          </article>
+        </div>
+
+        <div class="glass content-card">
+          <h2>Resumo dos hábitos</h2>
+          <div id="habitStats" class="entry-list"></div>
+        </div>
+      </section>
+
+      <!-- CONFIGURAÇÕES -->
+      <section class="page" id="page-settings">
+        <div class="page-heading">
+          <span class="eyebrow">PERSONALIZAÇÃO</span>
+          <h1>Configurações</h1>
+          <p>Gerencie seus hábitos e seus dados.</p>
+        </div>
+
+        <div class="glass content-card">
+          <h2>Meus hábitos</h2>
+          <p class="muted-note">Edite os nomes dos hábitos que aparecem na checklist.</p>
+          <div id="settingsHabits" class="settings-habits"></div>
+        </div>
+
+        <div class="glass content-card">
+          <h2>Dados do aplicativo</h2>
+          <p class="muted-note">Seus registros são armazenados neste navegador.</p>
+
+          <div class="settings-actions">
+            <button class="secondary-button" id="exportData">↓ Exportar meus dados</button>
+            <label class="secondary-button file-label">
+              ↑ Importar dados
+              <input type="file" id="importData" accept=".json,application/json" hidden>
+            </label>
+            <button class="danger-button" id="resetAll">Apagar todos os dados</button>
+          </div>
+        </div>
+
+        <div class="glass content-card about-card">
+          <span class="brand-mark">+</span>
+          <h2>Daily Health 2.0</h2>
+          <p>Seu espaço pessoal para acompanhar hábitos e alimentação.</p>
+          <small>VERSÃO 2.0.0 • ARMAZENAMENTO LOCAL</small>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="bottom-nav glass" aria-label="Navegação principal">
+      <button class="nav-item active" data-page="dashboard">
+        <span>⌂</span><small>Início</small>
+      </button>
+      <button class="nav-item" data-page="food">
+        <span>♨</span><small>Comida</small>
+      </button>
+      <button class="nav-item" data-page="water">
+        <span>♧</span><small>Água</small>
+      </button>
+      <button class="nav-item" data-page="calendar">
+        <span>▦</span><small>Calendário</small>
+      </button>
+      <button class="nav-item" data-page="stats">
+        <span>▥</span><small>Dados</small>
+      </button>
+    </nav>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
